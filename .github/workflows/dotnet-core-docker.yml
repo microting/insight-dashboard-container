@@ -27,6 +27,7 @@ jobs:
         with:
           name: container
           path: container.tar
+          retention-days: 2
   frontend-playwright-test:
     needs: frontend-build
     runs-on: ubuntu-24.04 # Playwright cannot install chromium on ubuntu-latest (26.04) yet, see microting/eform-angular-frontend#8222
@@ -197,6 +198,7 @@ jobs:
       with:
         name: insight-container
         path: insight-container.tar
+        retention-days: 2
   insight-dashboard-playwright-test:
     needs: insight-dashboard-build
     runs-on: ubuntu-24.04 # Playwright cannot install chromium on ubuntu-latest (26.04) yet, see microting/eform-angular-frontend#8222
