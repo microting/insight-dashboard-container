@@ -189,13 +189,13 @@ jobs:
         cd eform-angular-frontend/eform-client && ../../eform-angular-insight-dashboard-plugin/testinginstallpn.sh
     - name: Get the version release
       id: get_release_version
-      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Get the version
       id: get_version
-      run: echo ::set-output name=VERSION::$(cd eform-angular-insight-dashboard-plugin && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd eform-angular-insight-dashboard-plugin && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Get the work order version
       id: get_frontend_version
-      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-angular-frontend && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-angular-frontend && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Load DB dump
       run: |
         docker exec -i mariadbtest mariadb -u root --password=secretpassword -e 'create database `420_SDK`'
@@ -379,7 +379,7 @@ jobs:
     - run: docker load -i insight-container.tar
     - name: Get the version release
       id: get_release_version
-      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Login to DockerHub
       uses: docker/login-action@v1
       with:
@@ -424,10 +424,10 @@ jobs:
         path: eform-debian-service
     - name: Get the version release
       id: get_release_version
-      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Get the service version
       id: get_service_version
-      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-debian-service && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-debian-service && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Copy Docker file
       run: cp main/Dockerfile-service Dockerfile
     - name: Login to DockerHub
